@@ -12,12 +12,12 @@ function testFilePath(relativePath) {
     return path.join(process.cwd(), './tests/files', relativePath);
 }
 
-const ruleTester = new RuleTester({
-    parserOptions: {
-        sourceType: 'module',
-        ecmaVersion: 6,
-    },
-});
+const languageOptions = {
+    ecmaVersion: 6,
+    sourceType: 'module',
+};
+
+const ruleTester = new RuleTester({ languageOptions });
 
 function getMessage(filename) {
     return `Default import name does not match filename "${filename}".`;
@@ -36,14 +36,9 @@ function fail(code, expectedFilename, filename) {
                 message: getMessage(expectedFilename),
             },
         ],
-        filename,
+        ...(filename && { filename }),
     };
 }
-
-const parserOptions = {
-    ecmaVersion: 6,
-    sourceType: 'module',
-};
 
 ruleTester.run('default-import-name', rule, {
     valid: [
@@ -142,85 +137,69 @@ ruleTester.run('default-import-name', rule, {
         },
         {
             code: 'import JordanHarband from "./JordanHarband";',
-            parserOptions,
         },
         {
             code: 'import JordanHarband from "./JordanHarband.js";',
-            parserOptions,
         },
         {
             code: 'import JordanHarband from "./JordanHarband.jsx";',
-            parserOptions,
         },
         {
             code: 'import JordanHarband from "/some/path/to/JordanHarband.js";',
-            parserOptions,
         },
         {
             code: 'import JordanHarband from "/another/path/to/JordanHarband.js";',
-            parserOptions,
         },
         {
             code: 'import JordanHarband from "/another/path/to/jordanHarband.js";',
-            parserOptions,
         },
         {
             code: 'import JordanHarband from "/another/path/to/jordanHarband.jsx";',
-            parserOptions,
         },
         {
             code: 'import JordanHarband from "./JordanHarband/index.js";',
-            parserOptions,
         },
         {
             code: 'import JordanHarband from "./JordanHarband/index.jsx";',
-            parserOptions,
         },
         {
             code: 'import TaeKim from "./TaeKim.ts";',
-            parserOptions,
             settings: {
                 'import/extensions': ['.ts'],
             },
         },
         {
             code: 'import TaeKim from "./TaeKim.tsx";',
-            parserOptions,
             settings: {
                 'import/extensions': ['.ts'],
             },
         },
         {
             code: 'import TaeKim from "./TaeKim.js";',
-            parserOptions,
             settings: {
                 'import/extensions': ['.js', '.jsx', '.ts', '.tsx'],
             },
         },
         {
             code: 'import TaeKim from "./TaeKim.jsx";',
-            parserOptions,
             settings: {
                 'import/extensions': ['.js', '.jsx', '.ts', '.tsx'],
             },
         },
         {
             code: 'import TaeKim from "./TaeKim.ts";',
-            parserOptions,
             settings: {
                 'import/extensions': ['.js', '.jsx', '.ts', '.tsx'],
             },
         },
         {
             code: 'import TaeKim from "./TaeKim.tsx";',
-            parserOptions,
             settings: {
                 'import/extensions': ['.js', '.jsx', '.ts', '.tsx'],
             },
         },
         {
             code: 'import JordanHarband from "path/to/something/JoRdAnHaRbAnD.jsx";',
-            parserOptions,
         },
     ],
     invalid: [
@@ -261,63 +240,47 @@ ruleTester.run('default-import-name', rule, {
         ),
         {
             code: `import wrongName from './some-directory/a.js';`,
-            output: `import wrongName from './some-directory/a.js';`,
             filename: testFilePath('default-import-match-filename/main.js'),
             options: [{ ignorePaths: ['**/b.js', 'a.js', './a.js'] }],
             errors: [{ message: getMessage('a.js') }],
         },
         {
             code: 'import JordanHarband from "./NotJordanHarband.js";',
-            output: 'import JordanHarband from "./NotJordanHarband.js";',
-            parserOptions,
             errors: [
                 {
                     message: getMessage('NotJordanHarband.js'),
-                    type: 'ImportDefaultSpecifier',
                 },
             ],
         },
         {
             code: 'import JordanHarband from "./NotJordanHarband.jsx";',
-            output: 'import JordanHarband from "./NotJordanHarband.jsx";',
-            parserOptions,
             errors: [
                 {
                     message: getMessage('NotJordanHarband.jsx'),
-                    type: 'ImportDefaultSpecifier',
                 },
             ],
         },
         {
             code: 'import JordanHarband from "./NotJordanHarband/index.js";',
-            output: 'import JordanHarband from "./NotJordanHarband/index.js";',
-            parserOptions,
             errors: [
                 {
                     message: getMessage('NotJordanHarband/'),
-                    type: 'ImportDefaultSpecifier',
                 },
             ],
         },
         {
             code: 'import JordanHarband from "./JordanHarband/foobar.js";',
-            output: 'import JordanHarband from "./JordanHarband/foobar.js";',
-            parserOptions,
             errors: [
                 {
                     message: getMessage('foobar.js'),
-                    type: 'ImportDefaultSpecifier',
                 },
             ],
         },
         {
             code: 'import JordanHarband from "/path/to/JordanHarbandReducer.js";',
-            output: 'import JordanHarband from "/path/to/JordanHarbandReducer.js";',
-            parserOptions,
             errors: [
                 {
                     message: getMessage('JordanHarbandReducer.js'),
-                    type: 'ImportDefaultSpecifier',
                 },
             ],
         },

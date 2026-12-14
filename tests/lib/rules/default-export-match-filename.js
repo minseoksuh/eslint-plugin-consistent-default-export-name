@@ -51,7 +51,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: testCallCode,
             filename: '/some/dir/foo.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
         },
         {
             code: exportedVariableCode,
@@ -60,12 +63,19 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedClassCode,
             filename: '/some/dir/Foo.js',
-            parserOptions: { ecmaVersion: 6 },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'script',
+            },
         },
         {
             code: exportedJsxClassCode,
             filename: '/some/dir/Foo.js',
-            parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'script',
+                parserOptions: { ecmaFeatures: { jsx: true } },
+            },
         },
         {
             code: exportedFunctionCode,
@@ -78,53 +88,68 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedJsxFunctionCode,
             filename: '/some/dir/foo.js',
-            parserOptions: { ecmaFeatures: { jsx: true } },
+            languageOptions: {
+                sourceType: 'script',
+                parserOptions: { ecmaFeatures: { jsx: true } },
+            },
         },
         {
             code: exportedEs6VariableCode,
             filename: '/some/dir/exported.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
         },
         {
             code: exportedEs6ClassCode,
             filename: '/some/dir/Foo.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
         },
         {
             code: exportedEs6JsxClassCode,
             filename: '/some/dir/Foo.js',
-            parserOptions: {
+            languageOptions: {
                 ecmaVersion: 6,
                 sourceType: 'module',
-                ecmaFeatures: { jsx: true },
+                parserOptions: { ecmaFeatures: { jsx: true } },
             },
         },
         {
             code: exportedEs6FunctionCode,
             filename: '/some/dir/foo.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
         },
         {
             code: exportedEs6JsxFunctionCode,
             filename: '/some/dir/foo.js',
-            parserOptions: {
+            languageOptions: {
                 ecmaVersion: 6,
                 sourceType: 'module',
-                ecmaFeatures: { jsx: true },
+                parserOptions: { ecmaFeatures: { jsx: true } },
             },
         },
         {
             code: exportedEs6FunctionCode,
             filename: '/some/dir/foo/index.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
         },
         {
             code: exportedEs6JsxFunctionCode,
             filename: '/some/dir/foo/index.js',
-            parserOptions: {
+            languageOptions: {
                 ecmaVersion: 6,
                 sourceType: 'module',
-                ecmaFeatures: { jsx: true },
+                parserOptions: { ecmaFeatures: { jsx: true } },
             },
         },
         // {
@@ -137,7 +162,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
             code: exportedEs6Index,
             // /foo is used as cwd for test setup so full path will be /foo/index.js
             filename: 'index.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
         },
     ],
 
@@ -157,7 +185,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedClassCode,
             filename: '/some/dir/foo.js',
-            parserOptions: { ecmaVersion: 6 },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'script',
+            },
             errors: [
                 {
                     message:
@@ -170,7 +201,11 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedJsxClassCode,
             filename: '/some/dir/foo.js',
-            parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'script',
+                parserOptions: { ecmaFeatures: { jsx: true } },
+            },
             errors: [
                 {
                     message:
@@ -195,7 +230,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedJsxFunctionCode,
             filename: '/some/dir/bar.js',
-            parserOptions: { ecmaFeatures: { jsx: true } },
+            languageOptions: {
+                sourceType: 'script',
+                parserOptions: { ecmaFeatures: { jsx: true } },
+            },
             errors: [
                 {
                     message:
@@ -208,7 +246,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedEs6VariableCode,
             filename: '/some/dir/fooBar.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             errors: [
                 {
                     message:
@@ -221,7 +262,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedEs6ClassCode,
             filename: '/some/dir/bar.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             errors: [
                 {
                     message:
@@ -234,10 +278,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedEs6JsxClassCode,
             filename: '/some/dir/bar.js',
-            parserOptions: {
+            languageOptions: {
                 ecmaVersion: 6,
                 sourceType: 'module',
-                ecmaFeatures: { jsx: true },
+                parserOptions: { ecmaFeatures: { jsx: true } },
             },
             errors: [
                 {
@@ -251,7 +295,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedEs6FunctionCode,
             filename: '/some/dir/fooBar/index.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             errors: [
                 {
                     message:
@@ -264,10 +311,10 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedEs6JsxFunctionCode,
             filename: '/some/dir/fooBar/index.js',
-            parserOptions: {
+            languageOptions: {
                 ecmaVersion: 6,
                 sourceType: 'module',
-                ecmaFeatures: { jsx: true },
+                parserOptions: { ecmaFeatures: { jsx: true } },
             },
             errors: [
                 {
@@ -294,7 +341,11 @@ ruleTester.run('lib/rules/filename', exportedRule, {
         {
             code: exportedJsxClassCode,
             filename: '/some/dir/Foo.react.js',
-            parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'script',
+                parserOptions: { ecmaFeatures: { jsx: true } },
+            },
             errors: [
                 {
                     message:
@@ -332,52 +383,74 @@ ruleTester.run('lib/rules/filename with configuration', exportedRule, {
         {
             code: camelCaseEs6,
             filename: 'variable_name.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: ['snake'],
         },
         {
             code: camelCaseEs6,
             filename: 'variable-name.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: ['kebab'],
         },
         {
             code: snakeCaseEs6,
             filename: 'variableName.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: ['camel'],
         },
         {
             code: snakeCaseEs6,
             filename: 'VariableName.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: ['pascal'],
         },
         {
             code: snakeCaseEs6,
             filename: 'variableName.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: [['pascal', 'camel']],
         },
         {
             code: snakeCaseEs6,
             filename: 'VariableName.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: [['pascal', 'camel']],
         },
         {
             code: exportedJsxClassCode,
             filename: '/some/dir/Foo.react.js',
-            parserOptions: { ecmaVersion: 6, ecmaFeatures: { jsx: true } },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'script',
+                parserOptions: { ecmaFeatures: { jsx: true } },
+            },
             options: [null, '\\.react$'],
         },
         {
             code: exportedEs6JsxClassCode,
             filename: '/some/dir/Foo.react.js',
-            parserOptions: {
+            languageOptions: {
                 ecmaVersion: 6,
                 sourceType: 'module',
-                ecmaFeatures: { jsx: true },
+                parserOptions: { ecmaFeatures: { jsx: true } },
             },
             options: [null, '\\.react$'],
         },
@@ -405,7 +478,10 @@ ruleTester.run('lib/rules/filename with configuration', exportedRule, {
         {
             code: camelCaseEs6,
             filename: 'variableName.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: ['kebab'],
             errors: [
                 {
@@ -419,7 +495,10 @@ ruleTester.run('lib/rules/filename with configuration', exportedRule, {
         {
             code: camelCaseEs6,
             filename: 'variableName.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: ['pascal'],
             errors: [
                 {
@@ -433,7 +512,10 @@ ruleTester.run('lib/rules/filename with configuration', exportedRule, {
         {
             code: camelCaseEs6,
             filename: 'VariableName.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: [[null]],
             errors: [
                 {
@@ -447,7 +529,10 @@ ruleTester.run('lib/rules/filename with configuration', exportedRule, {
         {
             code: camelCaseEs6,
             filename: 'variableName.js',
-            parserOptions: { ecmaVersion: 6, sourceType: 'module' },
+            languageOptions: {
+                ecmaVersion: 6,
+                sourceType: 'module',
+            },
             options: [['pascal', 'snake']],
             errors: [
                 {
@@ -461,10 +546,10 @@ ruleTester.run('lib/rules/filename with configuration', exportedRule, {
         {
             code: exportedEs6JsxClassCode,
             filename: '/some/dir/Foo.bar.js',
-            parserOptions: {
+            languageOptions: {
                 ecmaVersion: 6,
                 sourceType: 'module',
-                ecmaFeatures: { jsx: true },
+                parserOptions: { ecmaFeatures: { jsx: true } },
             },
             options: [null, '\\.react$'],
             errors: [
@@ -479,10 +564,10 @@ ruleTester.run('lib/rules/filename with configuration', exportedRule, {
         {
             code: exportedEs6JsxClassCode,
             filename: '/some/dir/Foo.react/index.js',
-            parserOptions: {
+            languageOptions: {
                 ecmaVersion: 6,
                 sourceType: 'module',
-                ecmaFeatures: { jsx: true },
+                parserOptions: { ecmaFeatures: { jsx: true } },
             },
             options: [null, '\\.react$'],
             errors: [
