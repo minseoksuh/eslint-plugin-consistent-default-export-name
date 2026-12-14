@@ -167,6 +167,12 @@ ruleTester.run('lib/rules/filename', exportedRule, {
                 sourceType: 'module',
             },
         },
+        // projects suppress the rule above the first statement, not above the export
+        {
+            code: "// eslint-disable-next-line rule-to-test/lib/rules/filename\nimport a from 'a';\n\nexport default foo;",
+            filename: '/some/dir/bar.js',
+            languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+        },
     ],
 
     invalid: [
@@ -591,6 +597,37 @@ ruleTester.run('lib/rules/filename with configuration', exportedRule, {
                 },
             ],
             options: [null, null, true],
+        },
+        // the report covers only the first line of the first statement
+        {
+            code: '// comment\n\nexport default class Foo {\n    bar() {}\n}',
+            filename: '/some/dir/bar.js',
+            languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+            errors: [
+                {
+                    message:
+                        "Filename 'bar' must match the exported name 'Foo'.",
+                    line: 3,
+                    column: 1,
+                    endLine: 3,
+                    endColumn: 27,
+                },
+            ],
+        },
+        {
+            code: "import a from 'a';\n\nexport default foo;",
+            filename: '/some/dir/bar.js',
+            languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+            errors: [
+                {
+                    message:
+                        "Filename 'bar' must match the exported name 'foo'.",
+                    line: 1,
+                    column: 1,
+                    endLine: 1,
+                    endColumn: 19,
+                },
+            ],
         },
     ],
 });
