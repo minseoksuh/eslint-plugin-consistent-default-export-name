@@ -19,6 +19,39 @@ If both rules are activated, default names will be consistent overall.
 
 ## How To Use
 
+### Flat config (`eslint.config.js`, ESLint 9 and later)
+
+1. either use the config which enables both rules
+
+    ```js
+    const consistentDefaultExportName = require('eslint-plugin-consistent-default-export-name');
+
+    module.exports = [
+        consistentDefaultExportName.configs['flat/recommended'],
+    ];
+    ```
+
+2. or set rules individually
+
+    ```js
+    const consistentDefaultExportName = require('eslint-plugin-consistent-default-export-name');
+
+    module.exports = [
+        {
+            plugins: {
+                'consistent-default-export-name': consistentDefaultExportName,
+            },
+            rules: {
+                'consistent-default-export-name/default-export-match-filename': 'error',
+            },
+        },
+    ];
+    ```
+
+In an ES module config, use `import consistentDefaultExportName from 'eslint-plugin-consistent-default-export-name';` instead of `require`.
+
+### Legacy config (`.eslintrc`, ESLint 9 and earlier)
+
 1. either extend config which enables both rules
 
     ```json
@@ -27,23 +60,13 @@ If both rules are activated, default names will be consistent overall.
     }
     ```
 
-    which, sets below
+2. or set rules individually
 
     ```json
     {
+        "plugins": ["consistent-default-export-name"],
         "rules": {
-            "consistent-default-export-name/default-export-match-filename": "error",
-            "consistent-default-export-name/default-import-match-filename": "error"
-        }
-    }
-    ```
-
-2. or set rules inidividually
-
-    ```json
-    {
-        "rules": {
-            "consistent-default-export-name/default-export-match-filename": "error",
+            "consistent-default-export-name/default-export-match-filename": "error"
         }
     }
     ```
@@ -62,6 +85,18 @@ npm install eslint-plugin-consistent-default-export-name --save-dev
 ```shell
 yarn add -D eslint-plugin-consistent-default-export-name
 ```
+
+Requires Node.js 10.12 or later and ESLint 4.19 or later (tested with ESLint 4 to 10).
+
+## Upgrading from 0.0.15
+
+- ESLint 10 and flat config are supported.
+- `default-export-match-filename` now marks only the first line of the first statement, not the whole file. Disable comments above the first statement keep working.
+- `default-import-match-filename` with `ignorePaths` now always uses the `eslint-import-resolver-node` version that comes with this plugin. To use the one installed in your project, set it by its full name:
+
+    ```js
+    settings: { 'import/resolver': { 'eslint-import-resolver-node': {} } }
+    ```
 
 ## Supported Rules
 

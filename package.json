@@ -1,6 +1,6 @@
 {
     "name": "eslint-plugin-consistent-default-export-name",
-    "version": "0.0.14",
+    "version": "0.1.0",
     "homepage": "https://github.com/minseoksuh/eslint-plugin-consistent-default-export-name/blob/main/README.md",
     "description": "eslint plugin with rules to help use default export names consistently throughout the project",
     "keywords": [
@@ -16,35 +16,37 @@
         "lib",
         "docs",
         "LICENSE",
+        "THIRD-PARTY-LICENSES.md",
         "README.md"
     ],
     "scripts": {
         "lint": "eslint .",
-        "test": "mocha tests --recursive"
+        "test": "mocha tests --recursive",
+        "test:versions": "node scripts/test-eslint-versions.js"
     },
     "dependencies": {
-        "debug": "^4.4.3",
-        "eslint-import-resolver-node": "^0.3.10",
-        "lodash.camelcase": "^4.3.0",
-        "lodash.kebabcase": "^4.1.1",
-        "lodash.snakecase": "^4.1.1",
-        "lodash.upperfirst": "^4.3.1",
-        "minimatch": "^3.1.5",
-        "pkg-dir": "^5.0.0"
+        "eslint-import-resolver-node": "0.3.9",
+        "minimatch": "^3.1.5"
+    },
+    "peerDependencies": {
+        "eslint": ">=4.19.0"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "@typescript-eslint/parser": "^8.75.0",
         "eslint": "^10.0.0",
         "eslint-config-prettier": "^10.1.0",
         "eslint-plugin-import-x": "^4.19.1",
         "eslint-plugin-prettier": "^5.5.0",
         "globals": "^17.15.0",
+        "lodash": "^4.18.1",
         "mocha": "^7.2.0",
         "prettier": "^3.6.0",
-        "sinon": "^11.1.1"
+        "sinon": "^11.1.1",
+        "typescript": "~5.9.3"
     },
     "engines": {
-        "node": ">=0.10.0"
+        "node": ">=10.12.0"
     },
     "license": "MIT"
 }
